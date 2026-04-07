@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProShield Supply Co. — Master PPE Catalog</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  /* ── USWDS Government Palette ── */
+  --black:#1b1b1b;--white:#FFFFFF;
+  --amber:#005EA2;--amber-dark:#1a4480;          /* primary blue replaces amber */
+  --gray:#5c5c5c;--gray-light:#f0f0f0;--gray-mid:#c9c9c9;
+  /* Federal tier — deep navy */
+  --fed:#162e51;--fed-mid:#1a4480;--fed-light:#dce4ef;--fed-accent:#FFBE2E;--fed-border:#9bb3cc;
+  /* Master tier — USWDS dark + red */
+  --master:#0d2240;--master-accent:#D83933;--master-gold:#FFBE2E;--master-light:#eef2f8;--master-border:#c8d4e4;
+  /* Procurement tier */
+  --proc:#0d3320;--proc-accent:#00a91c;--proc-gold:#FFBE2E;--proc-light:#ecf3ec;--proc-border:#a8d8b8;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:#FFFFFF;color:var(--black);font-size:16px;line-height:1.6;overflow-x:hidden;}
+
+/* ── TOP NAV ── */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px;background:#162e51;border-bottom:3px solid #FFBE2E;}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#FFFFFF;text-decoration:none;}
+.nav-logo span{color:#FFBE2E;}
+.nav-links{display:flex;gap:1.5rem;list-style:none;}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#a8bdd4;text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:#FFFFFF;}
+.nav-cta{background:#005EA2;color:#FFFFFF!important;padding:7px 18px;border-radius:2px;}
+.nav-cta:hover{background:#FFBE2E!important;color:#1b1b1b!important;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;padding:120px 5vw 80px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;border-bottom:1px solid #dfe1e2;}
+.hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#1a4480;display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:2px;background:#005EA2;}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(52px,7vw,96px);font-weight:700;line-height:0.95;letter-spacing:-0.01em;text-transform:uppercase;margin-bottom:2rem;}
+.hero h1 em{font-style:normal;color:var(--amber);}
+.hero-sub{font-size:17px;font-weight:300;color:var(--gray);line-height:1.7;max-width:420px;margin-bottom:2.5rem;}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+.btn-primary{background:#162e51;color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:13px 26px;border:none;border-radius:2px;cursor:pointer;text-decoration:none;transition:background 0.2s;display:inline-block;}
+.btn-primary:hover{background:#FFBE2E;color:#1b1b1b;}
+.btn-fed{background:var(--fed);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:13px 26px;border:none;border-radius:2px;cursor:pointer;text-decoration:none;transition:background 0.2s;display:inline-block;}
+.btn-fed:hover{background:var(--fed-accent);color:var(--black);}
+.btn-master{background:var(--master);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:13px 26px;border:none;border-radius:2px;cursor:pointer;text-decoration:none;transition:background 0.2s;display:inline-block;}
+.btn-master:hover{background:var(--master-accent);color:var(--white);}
+.hero-visual{display:flex;flex-direction:column;gap:1px;}
+.hero-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dfe1e2;}
+.hero-stat{background:var(--white);padding:1.75rem 2rem;}
+.hero-stat-num{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:700;line-height:1;color:var(--black);margin-bottom:6px;}
+.hero-stat-num span{color:#005EA2;}
+.hero-stat-label{font-size:13px;font-weight:400;color:var(--gray);}
+.hero-badge{background:#162e51;padding:1.5rem 2rem;display:flex;align-items:center;gap:1rem;}
+.hero-badge-icon{width:40px;height:40px;background:#005EA2;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;}
+.hero-badge-text{color:var(--white);font-size:13px;line-height:1.5;}
+.hero-badge-text strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:2px;}
+
+/* ── STICKY CATALOG NAV ── */
+nav.cat-nav{position:sticky;top:64px;z-index:90;background:#0d2240;display:flex;overflow-x:auto;border-bottom:3px solid #FFBE2E;}
+nav.cat-nav::-webkit-scrollbar{display:none;}
+nav.cat-nav a{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#7090b0;text-decoration:none;padding:12px 14px;white-space:nowrap;border-right:1px solid #1a3050;transition:color 0.2s,background 0.2s;}
+nav.cat-nav a:hover{color:#FFFFFF;background:#162e51;}
+nav.cat-nav a.active{color:#FFBE2E;}
+nav.cat-nav .divider{width:1px;background:#1a3050;align-self:stretch;flex-shrink:0;}
+nav.cat-nav .fed-link{color:#6a90c8;}
+nav.cat-nav .fed-link.active,nav.cat-nav .fed-link:hover{color:var(--fed-accent);background:#0d1f38;}
+nav.cat-nav .master-link{color:#b090d8;}
+nav.cat-nav .master-link.active,nav.cat-nav .master-link:hover{color:var(--master-gold);background:#0d0d1e;}
+nav.cat-nav .gr-link{color:#6ab88a;}
+nav.cat-nav .gr-link.active,nav.cat-nav .gr-link:hover{color:#e8c040;background:#021a0e;}
+nav.cat-nav .fp-link{color:#60c8a0;}
+nav.cat-nav .fp-link.active,nav.cat-nav .fp-link:hover{color:#a0ffd8;background:#051a10;}
+.fp-divider{background:#071f12;padding:64px 5vw;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;border-top:5px solid #2ecc71;}
+.fp-div-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:#2ecc71;margin-bottom:0.75rem;}
+.fp-div-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,5vw,60px);font-weight:700;text-transform:uppercase;line-height:0.95;color:var(--white);}
+.fp-div-title em{font-style:normal;color:#a0ffd8;}
+.fp-div-sub{font-size:14px;font-weight:300;color:#6aaa88;line-height:1.7;margin-top:1rem;}
+.fp-badges{display:flex;flex-direction:column;gap:1rem;}
+.fp-badge-row{display:flex;align-items:center;gap:1rem;background:rgba(46,204,113,0.07);border:1px solid rgba(46,204,113,0.25);padding:0.9rem 1.25rem;border-radius:2px;}
+.fp-badge-icon{font-size:20px;flex-shrink:0;}
+.fp-badge-text strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#a0ffd8;margin-bottom:2px;}
+.fp-badge-text span{font-size:12px;color:#6aaa88;font-weight:300;}
+.fp-catalog{padding:0 5vw;background:#f0f8f4;}
+.fp-section{padding:65px 0;border-bottom:1px solid #b8dcc8;}
+.fp-section:last-child{border-bottom:none;}
+.fp-section .sec-eyebrow{color:#1a7a48;}
+.fp-section .sec-title{color:#0a3320;}
+.fp-section .sec-count{color:#1a7a48;border:1px solid #9ac8b0;background:var(--white);}
+.fp-intro{font-size:13px;font-weight:300;color:var(--gray);font-style:italic;margin-bottom:2rem;padding-left:14px;border-left:3px solid #2ecc71;}
+.fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:#9ac8b0;}
+.fp-card{background:var(--white);padding:1.6rem;display:flex;flex-direction:column;gap:0.45rem;transition:background 0.2s;}
+.fp-card:hover{background:#0a2a1a;}
+.fp-card:hover .fpc-sku{color:#1a5a38;}
+.fp-card:hover .fpc-level{background:rgba(46,204,113,0.15);color:#a0ffd8;border-color:rgba(46,204,113,0.4);}
+.fp-card:hover .fpc-name{color:var(--white);}
+.fp-card:hover .fpc-mfr,.fp-card:hover .fpc-desc{color:#6aaa88;}
+.fp-card:hover .fpc-price{color:#a0ffd8;border-color:#1a5a38;}
+.fpc-sku{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.2em;color:#9ac8b0;text-transform:uppercase;transition:color 0.2s;}
+.fpc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:0.6rem;}
+.fpc-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.2;color:var(--black);transition:color 0.2s;flex:1;}
+.fpc-level{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:#eaf6f0;color:#1a7a48;border:1px solid #9ac8b0;padding:3px 7px;border-radius:2px;white-space:nowrap;flex-shrink:0;transition:all 0.2s;}
+.fpc-mfr{font-size:12px;font-weight:500;color:#2a7a50;transition:color 0.2s;}
+.fpc-desc{font-size:12px;font-weight:300;color:var(--gray);line-height:1.55;transition:color 0.2s;}
+.fpc-price{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:#0a3320;line-height:1;margin-top:auto;padding-top:0.9rem;border-top:1px solid #b8dcc8;transition:color 0.2s,border-color 0.2s;}
+.fpc-note{font-size:11px;color:#2a7a50;font-style:italic;}
+nav.cat-nav .proc-link{color:#60c890;}
+nav.cat-nav .proc-link.active,nav.cat-nav .proc-link:hover{color:var(--proc-gold);background:#051a0e;}
+
+/* ── SHARED SECTION STYLES ── */
+.sec-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;gap:1rem;}
+.sec-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:6px;}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;text-transform:uppercase;line-height:1;}
+.sec-count{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:2px;white-space:nowrap;}
+
+/* ── STANDARD CATALOG ── */
+.catalog{padding:0 5vw;}
+.cat-section{padding:65px 0;border-bottom:1px solid #dfe1e2;}
+.cat-section:last-child{border-bottom:none;}
+.cat-section .sec-eyebrow{color:#1a4480;}
+.cat-section .sec-count{color:var(--gray);border:1px solid var(--gray-mid);}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:#dfe1e2;}
+.product-card{background:var(--white);padding:1.6rem;display:flex;flex-direction:column;gap:0.4rem;transition:background 0.18s;}
+.product-card:hover{background:var(--black);}
+.product-card:hover .p-sku{color:#444;}
+.product-card:hover .p-name{color:var(--white);}
+.product-card:hover .p-price{color:#FFBE2E;border-color:#222;}
+.p-sku{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.18em;color:var(--gray-mid);text-transform:uppercase;transition:color 0.18s;}
+.p-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.2;transition:color 0.18s;}
+.p-price{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;color:var(--black);line-height:1;margin-top:auto;padding-top:0.9rem;border-top:1px solid var(--gray-light);transition:color 0.18s,border-color 0.18s;}
+
+/* ── FEDERAL TIER BANNER ── */
+.fed-divider{background:var(--fed);padding:64px 5vw;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;border-top:5px solid var(--fed-accent);}
+.fed-div-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--fed-accent);margin-bottom:0.75rem;}
+.fed-div-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,5vw,60px);font-weight:700;text-transform:uppercase;line-height:0.95;color:var(--white);}
+.fed-div-title em{font-style:normal;color:var(--fed-accent);}
+.fed-div-sub{font-size:14px;font-weight:300;color:#8ba8cc;line-height:1.7;margin-top:1rem;}
+.fed-badges{display:flex;flex-direction:column;gap:1rem;}
+.fed-badge-row{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,0.05);border:1px solid rgba(200,168,75,0.25);padding:0.9rem 1.25rem;border-radius:2px;}
+.fed-badge-icon{font-size:20px;flex-shrink:0;}
+.fed-badge-text strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--fed-accent);margin-bottom:2px;}
+.fed-badge-text span{font-size:12px;color:#8ba8cc;font-weight:300;}
+
+/* ── FEDERAL CATALOG ── */
+.fed-catalog{padding:0 5vw;background:#f0f3f9;}
+.fed-section{padding:65px 0;border-bottom:1px solid var(--fed-border);}
+.fed-section:last-child{border-bottom:none;}
+.fed-section .sec-eyebrow{color:var(--fed-accent);}
+.fed-section .sec-title{color:var(--fed);}
+.fed-section .sec-count{color:var(--fed);border:1px solid var(--fed-border);background:var(--white);}
+.fed-intro{font-size:13px;font-weight:300;color:var(--gray);font-style:italic;margin-bottom:2rem;padding-left:14px;border-left:3px solid var(--fed-accent);}
+.fed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--fed-border);}
+.fed-card{background:var(--white);padding:1.6rem;display:flex;flex-direction:column;gap:0.45rem;transition:background 0.2s;}
+.fed-card:hover{background:var(--fed);}
+.fed-card:hover .fc-sku{color:#4a6a9a;}
+.fed-card:hover .fc-level{background:rgba(200,168,75,0.15);color:var(--fed-accent);border-color:rgba(200,168,75,0.4);}
+.fed-card:hover .fc-name{color:var(--white);}
+.fed-card:hover .fc-mfr,.fed-card:hover .fc-desc{color:#7a9cc0;}
+.fed-card:hover .fc-price{color:var(--fed-accent);border-color:#2a4a7b;}
+.fc-sku{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.2em;color:#aab8cc;text-transform:uppercase;transition:color 0.2s;}
+.fc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:0.6rem;}
+.fc-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.2;color:var(--black);transition:color 0.2s;flex:1;}
+.fc-level{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:var(--fed-light);color:var(--fed);border:1px solid var(--fed-border);padding:3px 7px;border-radius:2px;white-space:nowrap;flex-shrink:0;transition:all 0.2s;}
+.fc-mfr{font-size:12px;font-weight:500;color:var(--fed-mid);transition:color 0.2s;}
+.fc-desc{font-size:12px;font-weight:300;color:var(--gray);line-height:1.55;transition:color 0.2s;}
+.fc-price{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--fed);line-height:1;margin-top:auto;padding-top:0.9rem;border-top:1px solid var(--fed-border);transition:color 0.2s,border-color 0.2s;}
+
+/* ── MASTER PROCUREMENT BANNER ── */
+.master-divider{background:var(--master);padding:64px 5vw;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;border-top:5px solid var(--master-accent);}
+.master-div-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--master-accent);margin-bottom:0.75rem;}
+.master-div-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,5vw,60px);font-weight:700;text-transform:uppercase;line-height:0.95;color:var(--white);}
+.master-div-title em{font-style:normal;color:var(--master-gold);}
+.master-div-sub{font-size:14px;font-weight:300;color:#9090b8;line-height:1.7;margin-top:1rem;}
+.master-badges{display:flex;flex-direction:column;gap:1rem;}
+.master-badge-row{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(233,69,96,0.3);padding:0.9rem 1.25rem;border-radius:2px;}
+.master-badge-icon{font-size:20px;flex-shrink:0;}
+.master-badge-text strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--master-gold);margin-bottom:2px;}
+.master-badge-text span{font-size:12px;color:#9090b8;font-weight:300;}
+
+/* ── MASTER CATALOG ── */
+.master-catalog{padding:0 5vw;background:var(--master-light);}
+.master-section{padding:65px 0;border-bottom:1px solid var(--master-border);}
+.master-section:last-child{border-bottom:none;}
+.master-section .sec-eyebrow{color:var(--master-accent);}
+.master-section .sec-title{color:var(--master);}
+.master-section .sec-count{color:var(--master);border:1px solid var(--master-border);background:var(--white);}
+.master-intro{font-size:13px;font-weight:300;color:var(--gray);font-style:italic;margin-bottom:2rem;padding-left:14px;border-left:3px solid var(--master-accent);}
+.master-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--master-border);}
+.master-card{background:var(--white);padding:1.6rem;display:flex;flex-direction:column;gap:0.45rem;transition:background 0.2s;}
+.master-card:hover{background:var(--master);}
+.master-card:hover .mc-sku{color:#3a3a5a;}
+.master-card:hover .mc-level{background:rgba(245,166,35,0.15);color:var(--master-gold);border-color:rgba(245,166,35,0.4);}
+.master-card:hover .mc-name{color:var(--white);}
+.master-card:hover .mc-mfr,.master-card:hover .mc-desc{color:#7070a0;}
+.master-card:hover .mc-price{color:var(--master-gold);border-color:#2a2a4a;}
+.mc-sku{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.2em;color:#b0b0cc;text-transform:uppercase;transition:color 0.2s;}
+.mc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:0.6rem;}
+.mc-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.2;color:var(--black);transition:color 0.2s;flex:1;}
+.mc-level{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:var(--master-light);color:var(--master);border:1px solid var(--master-border);padding:3px 7px;border-radius:2px;white-space:nowrap;flex-shrink:0;transition:all 0.2s;}
+.mc-mfr{font-size:12px;font-weight:500;color:#5050a0;transition:color 0.2s;}
+.mc-desc{font-size:12px;font-weight:300;color:var(--gray);line-height:1.55;transition:color 0.2s;}
+.mc-price{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--master);line-height:1;margin-top:auto;padding-top:0.9rem;border-top:1px solid var(--master-border);transition:color 0.2s,border-color 0.2s;}
+
+/* ── GRAINGER REFERENCE CATALOG ── */
+:root{--gr:#1a6032;--gr-mid:#2e8540;--gr-light:#e7f2e8;--gr-accent:#FFBE2E;--gr-border:#9bc4a0;}
+.gr-divider{background:var(--gr);padding:64px 5vw;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;border-top:5px solid var(--gr-accent);}
+.gr-div-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--gr-accent);margin-bottom:0.75rem;}
+.gr-div-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,5vw,60px);font-weight:700;text-transform:uppercase;line-height:0.95;color:var(--white);}
+.gr-div-title em{font-style:normal;color:var(--gr-accent);}
+.gr-div-sub{font-size:14px;font-weight:300;color:#7ac49a;line-height:1.7;margin-top:1rem;}
+.gr-badges{display:flex;flex-direction:column;gap:1rem;}
+.gr-badge-row{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,0.05);border:1px solid rgba(232,192,64,0.25);padding:0.9rem 1.25rem;border-radius:2px;}
+.gr-badge-icon{font-size:20px;flex-shrink:0;}
+.gr-badge-text strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--gr-accent);margin-bottom:2px;}
+.gr-badge-text span{font-size:12px;color:#7ac49a;font-weight:300;}
+.gr-catalog{padding:0 5vw;background:#f0f7f2;}
+.gr-section{padding:65px 0;border-bottom:1px solid var(--gr-border);}
+.gr-section:last-child{border-bottom:none;}
+.gr-section .sec-eyebrow{color:#006b3c;}
+.gr-section .sec-title{color:var(--gr);}
+.gr-section .sec-count{color:var(--gr);border:1px solid var(--gr-border);background:var(--white);}
+.gr-intro{font-size:13px;font-weight:300;color:var(--gray);font-style:italic;margin-bottom:2rem;padding-left:14px;border-left:3px solid var(--gr-accent);}
+.gr-level-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:var(--gr-border);}
+.gr-level-card{background:var(--white);padding:1.75rem;display:flex;flex-direction:column;gap:0.6rem;}
+.gr-level-badge{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:2px;display:inline-block;margin-bottom:4px;}
+.gr-level-a{background:#fdecea;color:#c0392b;border:1px solid #f5b7b1;}
+.gr-level-b{background:#fef9e7;color:#b7770d;border:1px solid #f9e79f;}
+.gr-level-c{background:#eaf4fb;color:#1a6fa8;border:1px solid #aed6f1;}
+.gr-level-d{background:#eafaf1;color:#1e8449;border:1px solid #a9dfbf;}
+.gr-level-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;color:var(--gr);line-height:1.1;}
+.gr-level-when{font-size:12px;font-weight:500;color:var(--gr-mid);margin-bottom:4px;}
+.gr-level-desc{font-size:12px;font-weight:300;color:var(--gray);line-height:1.6;}
+.gr-level-products{margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--gr-border);}
+.gr-level-products-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gr-mid);margin-bottom:6px;}
+.gr-level-products ul{list-style:none;display:flex;flex-direction:column;gap:3px;}
+.gr-level-products li{font-size:12px;color:var(--gray);padding-left:12px;position:relative;}
+.gr-level-products li::before{content:'›';position:absolute;left:0;color:var(--gr-mid);}
+.gr-product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--gr-border);}
+.gr-card{background:var(--white);padding:1.6rem;display:flex;flex-direction:column;gap:0.45rem;transition:background 0.2s;}
+.gr-card:hover{background:var(--gr);}
+.gr-card:hover .gc-cat{color:#3a7a5a;}
+.gr-card:hover .gc-name{color:var(--white);}
+.gr-card:hover .gc-mfr{color:#7ac49a;}
+.gr-card:hover .gc-desc{color:#7ac49a;}
+.gc-cat{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.2em;color:#a8cdb8;text-transform:uppercase;transition:color 0.2s;}
+.gc-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.2;color:var(--black);transition:color 0.2s;}
+.gc-mfr{font-size:12px;font-weight:500;color:var(--gr-mid);transition:color 0.2s;}
+.gc-desc{font-size:12px;font-weight:300;color:var(--gray);line-height:1.55;transition:color 0.2s;}
+.gr-standards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:0;}
+.gr-std-item{background:var(--white);border:1px solid var(--gr-border);border-left:4px solid var(--gr-mid);padding:1.25rem 1.5rem;}
+.gr-std-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;color:var(--gr);margin-bottom:4px;}
+.gr-std-desc{font-size:12px;font-weight:300;color:var(--gray);line-height:1.55;}
+/* ── STANDARDS ── */
+.standards{padding:80px 5vw;background:#162e51;display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:center;}
+.std-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#FFBE2E;margin-bottom:6px;}
+.std-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:700;text-transform:uppercase;line-height:1;color:var(--white);}
+.std-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+.std-item{border-top:2px solid var(--amber);padding-top:1.25rem;}
+.std-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--white);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:6px;}
+.std-desc{font-size:13px;font-weight:300;color:#888;line-height:1.55;}
+
+/* ── WHY ── */
+.why{padding:100px 5vw;border-bottom:1px solid #dfe1e2;}
+.why-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#1a4480;margin-bottom:6px;}
+.why-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:700;text-transform:uppercase;line-height:1;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3.5rem;}
+.why-item{border-top:1px solid var(--gray-light);padding-top:1.5rem;}
+.why-num{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:700;color:var(--gray-light);line-height:1;margin-bottom:1rem;}
+.why-h{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.75rem;}
+.why-desc{font-size:14px;font-weight:300;color:var(--gray);line-height:1.7;}
+
+/* ── CTA ── */
+.cta-band{padding:80px 5vw;background:#162e51;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;border-top:4px solid #FFBE2E;}
+.cta-text{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:700;text-transform:uppercase;color:#FFFFFF;line-height:1.05;}
+.btn-dark{background:#005EA2;color:#FFFFFF;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:16px 36px;border:none;border-radius:2px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background 0.2s;display:inline-block;}
+.btn-dark:hover{background:#FFBE2E;color:#1b1b1b;}
+
+/* ── FOOTER ── */
+footer{padding:60px 5vw 40px;background:#162e51;color:var(--white);display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem;border-top:4px solid #FFBE2E;}
+.f-logo{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;}
+.f-logo span{color:#FFBE2E;}
+.f-tag{font-size:13px;font-weight:300;color:#a8bdd4;line-height:1.6;max-width:240px;}
+.f-col-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#FFBE2E;margin-bottom:1.25rem;}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:0.55rem;}
+.f-links a{font-size:13px;font-weight:300;color:#a8bdd4;text-decoration:none;transition:color 0.2s;}
+.f-links a:hover{color:var(--white);}
+.f-bottom{grid-column:1/-1;border-top:1px solid rgba(255,255,255,0.15);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;}
+.f-copy{font-size:12px;color:#6888a8;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{animation:fadeUp 0.6s ease both;}
+.hero h1{animation:fadeUp 0.6s 0.1s ease both;}
+.hero-sub{animation:fadeUp 0.6s 0.2s ease both;}
+.hero-actions{animation:fadeUp 0.6s 0.3s ease both;}
+.hero-visual{animation:fadeUp 0.6s 0.4s ease both;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:100px;min-height:auto;}
+  .hero-visual{display:none;}
+  .fed-divider,.master-divider{grid-template-columns:1fr;}
+  .standards{grid-template-columns:1fr;}
+  .std-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  footer{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .why-grid,.std-grid,footer{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top">
+  <a class="nav-logo" href="#">PRO<span>SHIELD</span></a>
+  <ul class="nav-links">
+    <li><a href="#catalog">Catalog</a></li>
+    <li><a href="#fed-tier">Federal</a></li>
+    <li><a href="#master-tier">Master</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Certified PPE Supplier</div>
+    <h1>Protect<br>Your<br><em>People.</em></h1>
+    <p class="hero-sub">197 products & reference items across 5 catalog tiers — standard PPE, Federal-Tier CBRN, Master Procurement, Full-Spectrum Federal Procurement, and a complete Grainger Industrial Reference catalog.</p>
+    <div class="hero-actions">
+      <a href="#catalog" class="btn-primary">Standard Catalog</a>
+      <a href="#fed-tier" class="btn-fed">Federal Tier</a>
+      <a href="#master-tier" class="btn-master">Master Procurement</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="hero-stat-num">197</div><div class="hero-stat-label">Products & reference items</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label">Catalog tiers</div></div>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="hero-stat-num">48<span>h</span></div><div class="hero-stat-label">Standard delivery</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">20<span>yr</span></div><div class="hero-stat-label">Industry experience</div></div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-icon">✓</div>
+      <div class="hero-badge-text"><strong>ANSI / OSHA / NIOSH / CBRN / NFPA 1991</strong>All products meet or exceed current federal safety standards.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="cat-nav" id="catalog">
+  <a href="#s1">Core PPE</a>
+  <a href="#s2">Hazmat</a>
+  <a href="#s3">Radiation</a>
+  <a href="#s4">Biohazard</a>
+  <a href="#s5">Cleanroom</a>
+  <a href="#s6">Electrical & Fall</a>
+  <a href="#s7">Heavy Equipment</a>
+  <span class="divider"></span>
+  <a href="#f1" class="fed-link">★ FED: Level B</a>
+  <a href="#f2" class="fed-link">★ FED: Level A</a>
+  <a href="#f3" class="fed-link">★ FED: Decon</a>
+  <span class="divider"></span>
+  <a href="#m1" class="master-link">◆ BIO/Forensic</a>
+  <a href="#m2" class="master-link">◆ Level C/B</a>
+  <a href="#m3" class="master-link">◆ Level A/Elite</a>
+  <a href="#m4" class="master-link">◆ Infrastructure</a>
+  <span class="divider"></span>
+  <a href="#fp1" class="fp-link">● FP: Detection</a>
+  <a href="#fp2" class="fp-link">● FP: Decon/Wet</a>
+  <a href="#fp3" class="fp-link">● FP: Recovery</a>
+  <span class="divider"></span>
+  <a href="#g1" class="gr-link">◉ GR: Hazmat Levels</a>
+  <a href="#g2" class="gr-link">◉ GR: Protective Suits</a>
+  <a href="#g3" class="gr-link">◉ GR: Respiratory</a>
+  <a href="#g4" class="gr-link">◉ GR: Gloves & Boots</a>
+  <a href="#g5" class="gr-link">◉ GR: Decon Systems</a>
+  <a href="#g6" class="gr-link">◉ GR: Detection</a>
+  <a href="#g7" class="gr-link">◉ GR: Standards</a>
+</nav>
+
+<!-- ══════════════════════════════════════
+     STANDARD CATALOG
+══════════════════════════════════════ -->
+<div class="catalog">
+  <!-- S1 -->
+  <div class="cat-section" id="s1">
+    <div class="sec-header"><div><div class="sec-eyebrow">Section 1</div><div class="sec-title">Core PPE & Site Safety</div></div><div class="sec-count">9 Products</div></div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #51001</div><div class="p-name">Nitrile Gloves (1,000ct Case)</div><div class="p-price">$108.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51002</div><div class="p-name">KN95 Protective Masks (50ct)</div><div class="p-price">$52.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51003</div><div class="p-name">Class 2 High-Visibility Vests (10pk)</div><div class="p-price">$88.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51004</div><div class="p-name">Bulk Hand Sanitizer (4×1 Gal Case)</div><div class="p-price">$92.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51005</div><div class="p-name">Jumbo Roll Toilet Tissue (12ct)</div><div class="p-price">$65.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51006</div><div class="p-name">ANSI-Rated Hard Hats (Type 1, Class E)</div><div class="p-price">$25.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51007</div><div class="p-name">Anti-Fog Safety Glasses (12pk)</div><div class="p-price">$45.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51008</div><div class="p-name">OSHA First Aid Kit (25-Person)</div><div class="p-price">$48.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51009</div><div class="p-name">Traffic Cones (28" Reflective)</div><div class="p-price">$32.00</div></div>
+    </div>
+  </div>
+  <!-- S2 -->
+  <div class="cat-section" id="s2">
+    <div class="sec-header"><div><div class="sec-eyebrow">Section 2</div><div class="sec-title">Hazmat, Asbestos & Lead Remediation</div></div><div class="sec-count">11 Products</div></div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #52001</div><div class="p-name">Tychem 5000 Level B Splash Suit</div><div class="p-price">$315.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52002</div><div class="p-name">Level A Gas-Tight Encapsulated Suit</div><div class="p-price">$1,650.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52003</div><div class="p-name">Asbestos Removal Professional Kit</div><div class="p-price">$75.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52004</div><div class="p-name">P100 HEPA Respirator Filters (Pair)</div><div class="p-price">$35.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52005</div><div class="p-name">6-Mil Asbestos Disposal Bags (50pk)</div><div class="p-price">$110.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52006</div><div class="p-name">Chemical-Resistant PVC Over-Boots</div><div class="p-price">$38.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52007</div><div class="p-name">Negative Air Machine (HEPA, 1000 CFM)</div><div class="p-price">$1,450.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52008</div><div class="p-name">Industrial HEPA Vacuum (Certified)</div><div class="p-price">$925.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52009</div><div class="p-name">Disposable Microporous Coveralls (25pk)</div><div class="p-price">$185.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52010</div><div class="p-name">Lead-Based Paint Removal Kit</div><div class="p-price">$85.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52011</div><div class="p-name">Heavy-Duty Boot Covers Skid-Resistant (200ct)</div><div class="p-price">$240.00</div></div>
+    </div>
+  </div>
+  <!-- S3 -->
+  <div class="cat-section" id="s3">
+    <div class="sec-header"><div><div class="sec-eyebrow">Section 3</div><div class="sec-title">Radiation & Nuclear Protection</div></div><div class="sec-count">5 Products</div></div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #53001</div><div class="p-name">Lead-Equivalent Radiation Apron (0.5mm Pb)</div><div class="p-price">$415.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #53002</div><div class="p-name">Tyvek 400 D Nuclear Coveralls (25pk)</div><div class="p-price">$210.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #53003</div><div class="p-name">Digital Personal Dosimeter (Tracker)</div><div class="p-price">$325.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #53004</div><div class="p-name">Radiation Shielding Thyroid Collar</div><div class="p-price">$85.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #53005</div><div class="p-name">Disposable Nuclear Grade Boot Covers (100ct)</div><div class="p-price">$185.00</div></div>
+    </div>
+  </div>
+  <!-- S4 -->
+  <div class="cat-section" id="s4">
+    <div class="sec-header"><div><div class="sec-eyebrow">Section 4</div><div class="sec-title">Biohazard & Mold Remediation</div></div><div class="sec-count">5 Products</div></div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #54001</div><div class="p-name">Full-Face Respirator w/ P100 Cartridges</div><div class="p-price">$245.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #54002</div><div class="p-name">Professional Mold Remediation Kit</div><div class="p-price">$125.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #54003</div><div class="p-name">Anti-Microbial Disinfectant (5 Gal)</div><div class="p-price">$195.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #54004</div><div class="p-name">Biohazard Red Waste Bags (100pk)</div><div class="p-price">$75.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #54005</div><div class="p-name">Air Scrubber Carbon Filters (Pack of 4)</div><div class="p-price">$210.00</div></div>
+    </div>
+  </div>
+  <!-- S5 -->
+  <div class="cat-section" id="s5">
+    <div class="sec-header"><div><div class="sec-eyebrow">Section 5</div><div class="sec-title">Semiconductor & Cleanroom Gear</div></div><div class="sec-count">5 Products</div></div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #55001</div><div class="p-name">ESD-Safe Anti-Static Lab Coats</div><div class="p-price">$65.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #55002</div><div class="p-name">Sticky Mat Frames & Adhesive Sheets</div><div class="p-price">$115.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #55003</div><div class="p-name">Laser Safety Eyewear (Fab Rated)</div><div class="p-price">$245.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #55004</div><div class="p-name">Cleanroom Compatible Safety Boots</div><div class="p-price">$165.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #55005</div><div class="p-name">Stainless Steel Gowning Bench (4-foot)</div><div class="p-price">$895.00</div></div>
+    </div>
+  </div>
+  <!-- S6 -->
+  <div class="cat-section" id="s6">
+    <div class="sec-header"><div><div class="sec-eyebrow">Section 6</div><div class="sec-title">Electrical & Fall Protection</div></div><div class="sec-count">9 Products</div></div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #56001</div><div class="p-name">40 Cal Arc Flash Protection Suit Kit</div><div class="p-price">$2,350.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56002</div><div class="p-name">12 Cal Arc Flash Protective Coveralls</div><div class="p-price">$425.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56003</div><div class="p-name">Insulated Rubber Glove Kit (1000V)</div><div class="p-price">$195.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56004</div><div class="p-name">Non-Conductive Fiberglass Ladder (8ft)</div><div class="p-price">$265.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56005</div><div class="p-name">Standard Fall Protection Harness</div><div class="p-price">$85.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56006</div><div class="p-name">Leading Edge Self-Retracting Lifeline</div><div class="p-price">$745.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56007</div><div class="p-name">Mobile Rooftop Anchor Cart</div><div class="p-price">$4,250.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56008</div><div class="p-name">Horizontal Lifeline System (60ft)</div><div class="p-price">$1,150.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56009</div><div class="p-name">Tower Climbing Harness w/ Seat</div><div class="p-price">$525.00</div></div>
+    </div>
+  </div>
+  <!-- S7 -->
+  <div class="cat-section" id="s7">
+    <div class="sec-header"><div><div class="sec-eyebrow">Section 7 — The Heavy Hitters</div><div class="sec-title">Heavy Site Equipment</div></div><div class="sec-count">11 Products</div></div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #57001</div><div class="p-name">Industrial Rescue Tripod (50ft Winch)</div><div class="p-price">$3,950.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57002</div><div class="p-name">Solar-Powered Site Lighting Tower</div><div class="p-price">$8,500.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57003</div><div class="p-name">Portable 3-Stage Decon Shower Unit</div><div class="p-price">$2,850.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57004</div><div class="p-name">Electric Jackhammer (60lb w/ Cart)</div><div class="p-price">$1,150.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57005</div><div class="p-name">Portable Site Power (5000Wh Capacity)</div><div class="p-price">$5,995.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57006</div><div class="p-name">Flammable Liquid Storage Cabinet (60G)</div><div class="p-price">$1,650.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57007</div><div class="p-name">Gravity-Fed Emergency Eyewash (16 Gal)</div><div class="p-price">$495.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57008</div><div class="p-name">Digital Real-Time Air Quality Monitor</div><div class="p-price">$1,150.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57009</div><div class="p-name">Industrial Floor Scrubber (Cordless)</div><div class="p-price">$4,200.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57010</div><div class="p-name">Heavy-Duty Jobsite Storage Chest (48")</div><div class="p-price">$925.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57011</div><div class="p-name">Explosion-Proof Ventilation Fan</div><div class="p-price">$940.00</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FEDERAL TIER
+══════════════════════════════════════ -->
+<section class="fed-divider" id="fed-tier">
+  <div>
+    <div class="fed-div-eyebrow">FED-100 Procurement Catalog</div>
+    <div class="fed-div-title">Federal<br><em>Tier.</em></div>
+    <p class="fed-div-sub">Designed for government bids, FEMA response teams, military contractors, and large-scale industrial containment. Indexed under the FED-100 SKU system.</p>
+  </div>
+  <div class="fed-badges">
+    <div class="fed-badge-row"><div class="fed-badge-icon">🛡</div><div class="fed-badge-text"><strong>CBRN Rated</strong><span>Chemical, Biological, Radiological & Nuclear protection standards</span></div></div>
+    <div class="fed-badge-row"><div class="fed-badge-icon">🏛</div><div class="fed-badge-text"><strong>Government Procurement Ready</strong><span>FED-100 SKU system indexed for official bid submissions</span></div></div>
+    <div class="fed-badge-row"><div class="fed-badge-icon">⚡</div><div class="fed-badge-text"><strong>Level A — Level B Certified</strong><span>Full spectrum from disposable splash to gas-tight encapsulation</span></div></div>
+  </div>
+</section>
+<div class="fed-catalog">
+  <!-- F1 -->
+  <div class="fed-section" id="f1">
+    <div class="sec-header"><div><div class="sec-eyebrow">Category I</div><div class="sec-title">Level B — Liquid Splash Protection</div></div><div class="sec-count">8 Products</div></div>
+    <p class="fed-intro">Standard disposable to heavy-duty encapsulated splash gear for chemical spill response and lab decontamination.</p>
+    <div class="fed-grid">
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-1000</div><div class="fc-top"><div class="fc-name">Tychem 2000 (QC)</div><div class="fc-level">Lvl B · Disposable</div></div><div class="fc-mfr">DuPont</div><div class="fc-desc">Hooded coverall with serged seams. Light splash protection against 40+ chemicals.</div><div class="fc-price">$12.50 / $150 case</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-999</div><div class="fc-top"><div class="fc-name">AlphaTec 1500 Plus</div><div class="fc-level">Lvl B · Disposable</div></div><div class="fc-mfr">Ansell</div><div class="fc-desc">Breathable anti-static SMS fabric. Protects against low-concentration liquid chemicals and airborne particulates.</div><div class="fc-price">$15.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-998</div><div class="fc-top"><div class="fc-name">ChemMax 1</div><div class="fc-level">Lvl B · Disposable</div></div><div class="fc-mfr">Lakeland</div><div class="fc-desc">Yellow barrier film with serged seams. Entry-level protection for industrial cleaning and oil spill response.</div><div class="fc-price">$18.50</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-997</div><div class="fc-top"><div class="fc-name">Zytron 100</div><div class="fc-level">Lvl B · Disposable</div></div><div class="fc-mfr">Kappler</div><div class="fc-desc">Bound seams, hood, and boots. Increased durability for acid and base cleanup.</div><div class="fc-price">$24.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-996</div><div class="fc-top"><div class="fc-name">Tychem 4000 (SL)</div><div class="fc-level">Lvl B · Taped</div></div><div class="fc-mfr">DuPont</div><div class="fc-desc">Taped seams. Professional-grade barrier against 120+ chemicals. White for contaminant visibility.</div><div class="fc-price">$45.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-995</div><div class="fc-top"><div class="fc-name">Tychem 6000 (TF)</div><div class="fc-level">Lvl B · Taped</div></div><div class="fc-mfr">DuPont</div><div class="fc-desc">High-performance barrier for petroleum and chemical warfare agent response. Gray fabric.</div><div class="fc-price">$65.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-994</div><div class="fc-top"><div class="fc-name">Zytron 300</div><div class="fc-level">Lvl B · Encapsulated</div></div><div class="fc-mfr">Kappler</div><div class="fc-desc">Rear entry, flat back. Full-body liquid protection for use with an external SCBA tank.</div><div class="fc-price">$485.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-993</div><div class="fc-top"><div class="fc-name">Tychem 5000 (C3)</div><div class="fc-level">Lvl B · Encapsulated</div></div><div class="fc-mfr">DuPont</div><div class="fc-desc">High-visibility tan, rear entry. High-durability encapsulated suit for industrial emergency response teams.</div><div class="fc-price">$520.00</div></div>
+    </div>
+  </div>
+  <!-- F2 -->
+  <div class="fed-section" id="f2">
+    <div class="sec-header"><div><div class="sec-eyebrow">Category II</div><div class="sec-title">Level A — Gas & Vapor-Tight Protection</div></div><div class="sec-count">6 Products</div></div>
+    <p class="fed-intro">Totally encapsulated vapor-protective gear for unknown or lethal environments. The highest tier of personal chemical protection available.</p>
+    <div class="fed-grid">
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-992</div><div class="fc-top"><div class="fc-name">Interceptor Plus</div><div class="fc-level">Lvl A · Gas-Tight</div></div><div class="fc-mfr">Lakeland</div><div class="fc-desc">Front entry, expanded back. Professional-tier vapor protection with internal gloves and integrated boots.</div><div class="fc-price">$890.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-991</div><div class="fc-top"><div class="fc-name">Tychem 10000 Training Suit</div><div class="fc-level">Lvl A · Training</div></div><div class="fc-mfr">DuPont</div><div class="fc-desc">Non-gas tight. Same fit and feel as the live suit for drill purposes. Brightly marked "TRAINING."</div><div class="fc-price">$420.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-990</div><div class="fc-top"><div class="fc-name">Zytron 500</div><div class="fc-level">Lvl A · CBRN</div></div><div class="fc-mfr">Kappler</div><div class="fc-desc">Vapor-tight, front entry. The military and FEMA standard for hazardous gas and unknown chemical vapor threats.</div><div class="fc-price">$1,250.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-989</div><div class="fc-top"><div class="fc-name">Tychem 10000 (TK)</div><div class="fc-level">Lvl A · Elite</div></div><div class="fc-mfr">DuPont</div><div class="fc-desc">Lime yellow, expanded back. Maximum-tier protection against 320+ chemicals. Used by Federal HAZMAT and US Military.</div><div class="fc-price">$1,550.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-988</div><div class="fc-top"><div class="fc-name">AlphaTec 6500 (EVO)</div><div class="fc-level">Lvl A · Flash-Fire</div></div><div class="fc-mfr">Ansell / Trellchem</div><div class="fc-desc">Reusable gas-tight suit with extreme abrasion resistance and maritime bio-hazard rating.</div><div class="fc-price">$2,800.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-987</div><div class="fc-top"><div class="fc-name">Frontline 500</div><div class="fc-level">Lvl A · Triple Threat</div></div><div class="fc-mfr">Kappler</div><div class="fc-desc">Gas-tight, flash-fire, and radiant heat simultaneously. The ultimate suit for the most extreme environments.</div><div class="fc-price">$3,650.00</div></div>
+    </div>
+  </div>
+  <!-- F3 -->
+  <div class="fed-section" id="f3">
+    <div class="sec-header"><div><div class="sec-eyebrow">Category III</div><div class="sec-title">Decontamination & Spill Support</div></div><div class="sec-count">6 Products</div></div>
+    <p class="fed-intro">Field-deployable equipment for federal-level chemical spill and crime scene operations.</p>
+    <div class="fed-grid">
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-986</div><div class="fc-top"><div class="fc-name">Portable Decon Shower System</div><div class="fc-level">Support</div></div><div class="fc-mfr">Zumro / DQE</div><div class="fc-desc">Single-stall rapid deployment shower for immediate field decontamination of personnel.</div><div class="fc-price">$1,850.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-985</div><div class="fc-top"><div class="fc-name">Macaw® CAFS Foam System</div><div class="fc-level">Support</div></div><div class="fc-mfr">Intelagard</div><div class="fc-desc">Backpack-mounted compressed air foam unit for neutralizing biological or chemical spills on site.</div><div class="fc-price">$4,200.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-984</div><div class="fc-top"><div class="fc-name">Inflatable HAZMAT Command Tent (12'×15')</div><div class="fc-level">Support</div></div><div class="fc-mfr">Modulex</div><div class="fc-desc">Heavy-duty, air-sealed mobile command center for staging hazardous materials response operations.</div><div class="fc-price">$9,400.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-983</div><div class="fc-top"><div class="fc-name">ChemTape® CBRN Grade</div><div class="fc-level">Support</div></div><div class="fc-mfr">Kappler / DuPont</div><div class="fc-desc">Chemical-resistant tape for sealing suit-to-boot and suit-to-glove interfaces.</div><div class="fc-price">$35.00 / roll</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-982</div><div class="fc-top"><div class="fc-name">Butyl Rubber Glove Inserts (14 Mil)</div><div class="fc-level">Support</div></div><div class="fc-mfr">Honeywell / North</div><div class="fc-desc">Primary gas-resistant gloves required for all Level A operations.</div><div class="fc-price">$115.00</div></div>
+      <div class="fed-card"><div class="fc-sku">FED-100-SKU-FED-981</div><div class="fc-top"><div class="fc-name">95-Gal Spill Containment Overpack Drum</div><div class="fc-level">Support</div></div><div class="fc-mfr">UltraTech</div><div class="fc-desc">UN-certified heavy-duty drum for transport and disposal of hazardous waste and contaminated suits.</div><div class="fc-price">$285.00</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MASTER PROCUREMENT CATALOG
+══════════════════════════════════════ -->
+<section class="master-divider" id="master-tier">
+  <div>
+    <div class="master-div-eyebrow">Master Procurement Catalog</div>
+    <div class="master-div-title">Mission<br><em>Critical.</em></div>
+    <p class="master-div-sub">The complete indexed master list from lowest-risk biohazard response through elite CBRN detection and mobile strategic infrastructure. Built for government bids, emergency teams, and industrial containment at scale.</p>
+  </div>
+  <div class="master-badges">
+    <div class="master-badge-row"><div class="master-badge-icon">🧬</div><div class="master-badge-text"><strong>Biohazard & Forensic</strong><span>Crime scene remediation, biological cleanup, viral-grade protection</span></div></div>
+    <div class="master-badge-row"><div class="master-badge-icon">☣</div><div class="master-badge-text"><strong>Level C / B Liquid Systems</strong><span>Wet decontamination, filtered respirators, encapsulated splash gear</span></div></div>
+    <div class="master-badge-row"><div class="master-badge-icon">⚠</div><div class="master-badge-text"><strong>Level A & Elite Detection</strong><span>Gas-tight suits, nerve agent detectors, vehicle-mounted decon</span></div></div>
+    <div class="master-badge-row"><div class="master-badge-icon">🏗</div><div class="master-badge-text"><strong>Strategic Infrastructure</strong><span>Mobile command, SCBA refill trailers, inflatable staging assets</span></div></div>
+  </div>
+</section>
+<div class="master-catalog">
+  <!-- M1 -->
+  <div class="master-section" id="m1">
+    <div class="sec-header"><div><div class="sec-eyebrow">Section I</div><div class="sec-title">Biohazard & Forensic Cleanup</div></div><div class="sec-count">11 Products</div></div>
+    <p class="master-intro">SKUs 1000–990: Crime scene remediation and biological particulate protection. Standard response tier.</p>
+    <div class="master-grid">
+      <div class="master-card"><div class="mc-sku">FED-100 · 1000</div><div class="mc-top"><div class="mc-name">Tyvek 400</div><div class="mc-level">Bio · Disposable</div></div><div class="mc-mfr">DuPont</div><div class="mc-desc">The "Paper Suit." Breathable barrier for dry bio-particulates: dried blood dust, lead, asbestos.</div><div class="mc-price">$12.50</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 999</div><div class="mc-top"><div class="mc-name">ProVent 10000</div><div class="mc-level">Bio · Viral Grade</div></div><div class="mc-mfr">Kappler</div><div class="mc-desc">ASTM F1671 certified for viral penetration (HIV/Ebola-grade). Breathable wrap-around gown/suit.</div><div class="mc-price">$55.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 998</div><div class="mc-top"><div class="mc-name">Microbial Test Kit</div><div class="mc-level">Testing</div></div><div class="mc-mfr">Contec Pro</div><div class="mc-desc">Fast-acting surface tests for mold, bacteria, and fungi. Post-cleanup validation standard.</div><div class="mc-price">$125.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 997</div><div class="mc-top"><div class="mc-name">Enzyme Solvent (5 Gal)</div><div class="mc-level">Chemical</div></div><div class="mc-mfr">FirstLine</div><div class="mc-desc">Professional-strength enzymes to break down biological proteins and tissue at crime scenes.</div><div class="mc-price">$215.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 996</div><div class="mc-top"><div class="mc-name">HEPA Bio-Vacuum</div><div class="mc-level">Equipment</div></div><div class="mc-mfr">3M Forensic</div><div class="mc-desc">Portable high-efficiency vacuum for capturing airborne pathogens during dry remediation.</div><div class="mc-price">$650.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 995</div><div class="mc-top"><div class="mc-name">Ozone Generator</div><div class="mc-level">Equipment</div></div><div class="mc-mfr">Industrial</div><div class="mc-desc">High-output gas machine to neutralize death odors and chemical fumes post-cleanup.</div><div class="mc-price">$450.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 994</div><div class="mc-top"><div class="mc-name">95-Gal Salvage Drum</div><div class="mc-level">Containment</div></div><div class="mc-mfr">ENPAC</div><div class="mc-desc">UN-rated wheeled drum for transport of leaking bio-waste or contaminated gear.</div><div class="mc-price">$395.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 993</div><div class="mc-top"><div class="mc-name">Exit Scrubs Set</div><div class="mc-level">Personnel</div></div><div class="mc-mfr">ProShield</div><div class="mc-desc">Heavy-duty 100% cotton hospital-grade scrubs for responders to wear home after a shift.</div><div class="mc-price">$45.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 992</div><div class="mc-top"><div class="mc-name">Emergency T-Shirt (12pk)</div><div class="mc-level">Personnel</div></div><div class="mc-mfr">ProShield</div><div class="mc-desc">Bulk pack of clean-room cotton undershirts for responders in "Hot Zone" gear.</div><div class="mc-price">$120.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 991</div><div class="mc-top"><div class="mc-name">Isolation Tent 10'×10'</div><div class="mc-level">Infrastructure</div></div><div class="mc-mfr">Modulex</div><div class="mc-desc">Negative pressure tent for medical triage or crime scene processing.</div><div class="mc-price">$6,200.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 990</div><div class="mc-top"><div class="mc-name">ATP Tester</div><div class="mc-level">Detection</div></div><div class="mc-mfr">Chore-ology</div><div class="mc-desc">Handheld fluorescence unit to measure organic matter and certify a surface is clean.</div><div class="mc-price">$1,800.00</div></div>
+    </div>
+  </div>
+  <!-- M2 -->
+  <div class="master-section" id="m2">
+    <div class="sec-header"><div><div class="sec-eyebrow">Section II</div><div class="sec-title">Level C & B — Liquid Splash & Filtered Systems</div></div><div class="sec-count">10 Products</div></div>
+    <p class="master-intro">SKUs 989–980: Known hazards and wet decontamination environments. Integrated respirator systems.</p>
+    <div class="master-grid">
+      <div class="master-card"><div class="mc-sku">FED-100 · 989</div><div class="mc-top"><div class="mc-name">AlphaTec 2000</div><div class="mc-level">Lvl C · Wet Seal</div></div><div class="mc-mfr">Ansell</div><div class="mc-desc">Integrated mask seal with elasticated hood for a wet seal around full-face respirators.</div><div class="mc-price">$35.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 988</div><div class="mc-top"><div class="mc-name">ChemMax 3</div><div class="mc-level">Lvl C · Barrier</div></div><div class="mc-mfr">Lakeland</div><div class="mc-desc">Intermediate multi-film barrier for industrial waste site remediation.</div><div class="mc-price">$289.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 987</div><div class="mc-top"><div class="mc-name">Tychem 6000</div><div class="mc-level">Lvl B · Taped</div></div><div class="mc-mfr">DuPont</div><div class="mc-desc">High-performance barrier for petroleum and chemical warfare agents. Gray fabric.</div><div class="mc-price">$150.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 986</div><div class="mc-top"><div class="mc-name">7000 Series Respirator</div><div class="mc-level">Lvl C · Respirator</div></div><div class="mc-mfr">3M / Scott</div><div class="mc-desc">The "Wet Respirator." Silicone face seal resists chemical absorption during decon showers.</div><div class="mc-price">$185.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 985</div><div class="mc-top"><div class="mc-name">FR-64 CBRN Canister</div><div class="mc-level">Lvl C · Filter</div></div><div class="mc-mfr">3M Multi-Gas</div><div class="mc-desc">CBRN-sealed filter for 100+ toxic gases. Moisture-sealed for wet decon environments.</div><div class="mc-price">$65.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 984</div><div class="mc-top"><div class="mc-name">Zytron 300</div><div class="mc-level">Lvl B · Encapsulated</div></div><div class="mc-mfr">Kappler</div><div class="mc-desc">Rear entry encapsulated suit for liquid protection with an external SCBA tank.</div><div class="mc-price">$984.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 983</div><div class="mc-top"><div class="mc-name">Tychem 5000</div><div class="mc-level">Lvl B · Federal</div></div><div class="mc-mfr">DuPont</div><div class="mc-desc">High-visibility tan. The workhorse for federal industrial response teams.</div><div class="mc-price">$520.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 982</div><div class="mc-top"><div class="mc-name">Decon Shower</div><div class="mc-level">Support</div></div><div class="mc-mfr">Zumro</div><div class="mc-desc">Portable single-stall rapid-deployment shower for field decontamination.</div><div class="mc-price">$1,850.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 981</div><div class="mc-top"><div class="mc-name">CBRN ChemTape</div><div class="mc-level">Support</div></div><div class="mc-mfr">Kappler</div><div class="mc-desc">Specialized tape to bond the suit to the mask for a 100% liquid-tight seal.</div><div class="mc-price">$40.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 980</div><div class="mc-top"><div class="mc-name">Absorbent Booms</div><div class="mc-level">Spill Control</div></div><div class="mc-mfr">PIG</div><div class="mc-desc">High-capacity socks to stop hazardous spills from reaching drains or waterways.</div><div class="mc-price">$210.00</div></div>
+    </div>
+  </div>
+  <!-- M3 -->
+  <div class="master-section" id="m3">
+    <div class="sec-header"><div><div class="sec-eyebrow">Section III</div><div class="sec-title">Level A & Elite Detection</div></div><div class="sec-count">10 Products</div></div>
+    <p class="master-intro">SKUs 979–970: Maximum hazard equipment for unknown, lethal, or vaporous threats.</p>
+    <div class="master-grid">
+      <div class="master-card"><div class="mc-sku">FED-100 · 979</div><div class="mc-top"><div class="mc-name">Interceptor Plus</div><div class="mc-level">Lvl A · Gas-Tight</div></div><div class="mc-mfr">Lakeland</div><div class="mc-desc">Entry-level gas-tight protection with internal gloves and integrated boots.</div><div class="mc-price">$890.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 978</div><div class="mc-top"><div class="mc-name">MultiRAE Pro</div><div class="mc-level">Detection</div></div><div class="mc-mfr">RAE Systems</div><div class="mc-desc">Wireless multi-gas and radiation monitor. Federal standard for site characterization.</div><div class="mc-price">$4,850.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 977</div><div class="mc-top"><div class="mc-name">Tychem 10000</div><div class="mc-level">Lvl A · Elite</div></div><div class="mc-mfr">DuPont</div><div class="mc-desc">The "Command Suit." Lime yellow. Gold standard for unknown lethal vapor environments.</div><div class="mc-price">$1,550.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 976</div><div class="mc-top"><div class="mc-name">Zytron 500</div><div class="mc-level">Lvl A · CBRN</div></div><div class="mc-mfr">Kappler</div><div class="mc-desc">High-mobility vapor suit. FEMA and military standard for harsh environments.</div><div class="mc-price">$1,250.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 975</div><div class="mc-top"><div class="mc-name">AlphaTec 6500</div><div class="mc-level">Lvl A · Reusable</div></div><div class="mc-mfr">Ansell</div><div class="mc-desc">Reusable vulcanized rubber suit with extreme abrasion and maritime bio-resistance.</div><div class="mc-price">$2,800.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 974</div><div class="mc-top"><div class="mc-name">Frontline 500</div><div class="mc-level">Lvl A · Triple Threat</div></div><div class="mc-mfr">Kappler</div><div class="mc-desc">Vapor, flash-fire, and radiant heat protection simultaneously. The ultimate suit.</div><div class="mc-price">$3,650.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 973</div><div class="mc-top"><div class="mc-name">FAMS-S MP Backpack System</div><div class="mc-level">Decon</div></div><div class="mc-mfr">Intelagard</div><div class="mc-desc">Battery-powered backpack spray system for forward decontamination of gear.</div><div class="mc-price">$4,200.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 972</div><div class="mc-top"><div class="mc-name">Viking HDS Dry Suit</div><div class="mc-level">Lvl A · Flood</div></div><div class="mc-mfr">Ansell</div><div class="mc-desc">Reusable vulcanized rubber dry suit for work in contaminated floods or sewers.</div><div class="mc-price">$2,450.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 971</div><div class="mc-top"><div class="mc-name">LCD 3.3 Chemical Agent Detector</div><div class="mc-level">Detection · CBRN</div></div><div class="mc-mfr">Smiths Detection</div><div class="mc-desc">Handheld detector for nerve, blister, and blood agents. Military-grade CBRN standard.</div><div class="mc-price">$9,200.00</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 970</div><div class="mc-top"><div class="mc-name">FAMS-S Vehicle Decon System</div><div class="mc-level">Decon · Vehicle</div></div><div class="mc-mfr">Intelagard</div><div class="mc-desc">Vehicle-mounted 50-gallon decon system. Siphons water from any local source.</div><div class="mc-price">$12,500.00</div></div>
+    </div>
+  </div>
+  <!-- M4 -->
+  <div class="master-section" id="m4">
+    <div class="sec-header"><div><div class="sec-eyebrow">Section IV</div><div class="sec-title">Strategic Infrastructure</div></div><div class="sec-count">2 Products</div></div>
+    <p class="master-intro">Heavy-duty mobile response assets for large-scale incident command and sustained field operations.</p>
+    <div class="master-grid">
+      <div class="master-card"><div class="mc-sku">FED-100 · 969</div><div class="mc-top"><div class="mc-name">Mobile Safety Trailer</div><div class="mc-level">Infrastructure</div></div><div class="mc-mfr">Republic / Scott</div><div class="mc-desc">Mobile SCBA refill station and responder cooling hub for sustained field operations.</div><div class="mc-price">$85,000.00+</div></div>
+      <div class="master-card"><div class="mc-sku">FED-100 · 968</div><div class="mc-top"><div class="mc-name">Inflatable Command Tent (12'×15')</div><div class="mc-level">Infrastructure</div></div><div class="mc-mfr">Modulex</div><div class="mc-desc">Air-sealed inflatable mobile command center for incident staging and HAZMAT operations.</div><div class="mc-price">$9,400.00</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FEDERAL PROCUREMENT LANDING CATALOG
+══════════════════════════════════════ -->
+<section class="fp-divider" id="fp-tier">
+  <div>
+    <div class="fp-div-eyebrow">Federal Procurement Landing Catalog</div>
+    <div class="fp-div-title">Full<br><em>Spectrum.</em></div>
+    <p class="fp-div-sub">34 specialized items covering the complete arc of federal response — from a $12 Tyvek suit to a $144,000 mobile lab. One supplier for every tier of procurement.</p>
+  </div>
+  <div class="fp-badges">
+    <div class="fp-badge-row"><div class="fp-badge-icon">🔬</div><div class="fp-badge-text"><strong>High-Level Entry & Detection</strong><span>Site characterization, mobile labs, command-level CBRN suits</span></div></div>
+    <div class="fp-badge-row"><div class="fp-badge-icon">🚿</div><div class="fp-badge-text"><strong>Decontamination & Wet Systems</strong><span>Integrated respirator systems, field showers, HEPA vacuums</span></div></div>
+    <div class="fp-badge-row"><div class="fp-badge-icon">🏕</div><div class="fp-badge-text"><strong>Recovery Apparel & Billeting</strong><span>Exit kits, field sleep systems, antimicrobial footwear, field cots</span></div></div>
+  </div>
+</section>
+<div class="fp-catalog">
+
+  <!-- FP1 -->
+  <div class="fp-section" id="fp1">
+    <div class="sec-header">
+      <div><div class="sec-eyebrow">Section I · SKUs 100–990</div><div class="sec-title">High-Level Entry & Detection</div></div>
+      <div class="sec-count">4 Products</div>
+    </div>
+    <p class="fp-intro">The most expensive, high-tech gear for initial site characterization. Used by federal HAZMAT teams for "entry" — before any responder suits up.</p>
+    <div class="fp-grid">
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-970</div>
+        <div class="fpc-top"><div class="fpc-name">MultiRAE Pro</div><div class="fpc-level">Detection · Wireless</div></div>
+        <div class="fpc-mfr">RAE Systems</div>
+        <div class="fpc-desc">The federal gold standard for wireless gas and radiation monitoring. Multi-threat site characterization before entry.</div>
+        <div class="fpc-price">$4,850.00</div>
+      </div>
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-971</div>
+        <div class="fpc-top"><div class="fpc-name">LCD 3.3 Chemical Agent Detector</div><div class="fpc-level">Detection · Military</div></div>
+        <div class="fpc-mfr">Smiths Detection</div>
+        <div class="fpc-desc">Military-grade handheld detector for chemical warfare agents — nerve, blister, and blood agents.</div>
+        <div class="fpc-price">$9,200.00</div>
+      </div>
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-972</div>
+        <div class="fpc-top"><div class="fpc-name">FLIR Griffin G510 GC-MS</div><div class="fpc-level">Detection · Lab-Grade</div></div>
+        <div class="fpc-mfr">FLIR Systems</div>
+        <div class="fpc-desc">Portable on-site laboratory for identifying unknown chemicals. Brings lab-grade analysis into the field.</div>
+        <div class="fpc-price">$144,000.00</div>
+        <div class="fpc-note">Quote required — contact for procurement terms</div>
+      </div>
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-977</div>
+        <div class="fpc-top"><div class="fpc-name">Tychem 10000 — Command Suit</div><div class="fpc-level">Lvl A · Elite</div></div>
+        <div class="fpc-mfr">DuPont</div>
+        <div class="fpc-desc">The "Command" Level A suit. Lime yellow. Gold standard protection for unknown lethal vapor environments.</div>
+        <div class="fpc-price">$1,550.00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FP2 -->
+  <div class="fp-section" id="fp2">
+    <div class="sec-header">
+      <div><div class="sec-eyebrow">Section II · SKUs 989–960</div><div class="sec-title">Decontamination & Wet Systems</div></div>
+      <div class="sec-count">4 Products</div>
+    </div>
+    <p class="fp-intro">Integrated systems for personnel scrubbing and rinsing. Note: Level C gear is only effective when the 7000 Respirator and FR-64 Canister are sealed with ChemTape.</p>
+    <div class="fp-grid">
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-986</div>
+        <div class="fpc-top"><div class="fpc-name">7000 Series Wet Respirator</div><div class="fpc-level">Lvl C · Wet Seal</div></div>
+        <div class="fpc-mfr">3M / Scott</div>
+        <div class="fpc-desc">Silicone "Wet Seal" respirator. Face seal resists chemical absorption during decon showers. Pairs with FR-64 Canister.</div>
+        <div class="fpc-price">$185.00</div>
+      </div>
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-982</div>
+        <div class="fpc-top"><div class="fpc-name">Zumro Decon Shower</div><div class="fpc-level">Decon · Field</div></div>
+        <div class="fpc-mfr">Zumro</div>
+        <div class="fpc-desc">Rapid-deployment single-stall field shower for immediate personnel decontamination at any site.</div>
+        <div class="fpc-price">$1,850.00</div>
+      </div>
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-985</div>
+        <div class="fpc-top"><div class="fpc-name">FR-64 CBRN Canister</div><div class="fpc-level">Lvl C · Filter</div></div>
+        <div class="fpc-mfr">3M Multi-Gas</div>
+        <div class="fpc-desc">Moisture-sealed CBRN filter for 100+ toxic gases and warfare agents. Designed for wet decon environments.</div>
+        <div class="fpc-price">$65.00</div>
+      </div>
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-996</div>
+        <div class="fpc-top"><div class="fpc-name">Atrix Omega HEPA Vacuum</div><div class="fpc-level">Equipment · HEPA</div></div>
+        <div class="fpc-mfr">Atrix</div>
+        <div class="fpc-desc">HEPA-certified vacuum for bio-remediation and fine particulates. Captures airborne pathogens during dry cleanup.</div>
+        <div class="fpc-price">$539.99</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FP3 -->
+  <div class="fp-section" id="fp3">
+    <div class="sec-header">
+      <div><div class="sec-eyebrow">Section III · SKUs 959–900</div><div class="sec-title">Recovery Apparel & Billeting</div></div>
+      <div class="sec-count">5 Products</div>
+    </div>
+    <p class="fp-intro">The "Exit Kit" — gear for responders after they leave the Hot Zone. Clean clothes, safe footwear, and field sleep systems for sustained deployments.</p>
+    <div class="fp-grid">
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-956</div>
+        <div class="fpc-top"><div class="fpc-name">Reversible Scrubs — Case</div><div class="fpc-level">Apparel · Exit Kit</div></div>
+        <div class="fpc-mfr">Fashion Seal</div>
+        <div class="fpc-desc">Error-proof reversible hospital scrubs for rapid redressing after Hot Zone exit. Unisex with pocket.</div>
+        <div class="fpc-price">$148.08 <span style="font-size:12px;font-weight:400;">(case)</span></div>
+      </div>
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-946</div>
+        <div class="fpc-top"><div class="fpc-name">Gales Pro Line Shoes</div><div class="fpc-level">Footwear · Antimicrobial</div></div>
+        <div class="fpc-mfr">Gales</div>
+        <div class="fpc-desc">Waterproof, antimicrobial shoes designed for wet recovery environments. Prevents cross-contamination.</div>
+        <div class="fpc-price">$132.00</div>
+      </div>
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-933</div>
+        <div class="fpc-top"><div class="fpc-name">Special Forces Sleep System</div><div class="fpc-level">Billeting · -20°C</div></div>
+        <div class="fpc-mfr">Snugpak</div>
+        <div class="fpc-desc">Modular -20°C sleep system for field deployments. Complete system for extended incident response staging.</div>
+        <div class="fpc-price">$1,019.94</div>
+      </div>
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-931</div>
+        <div class="fpc-top"><div class="fpc-name">Military Field Cot</div><div class="fpc-level">Billeting · 350lb Cap.</div></div>
+        <div class="fpc-mfr">Maine Military</div>
+        <div class="fpc-desc">Reinforced 350lb capacity aluminum field cot for sustained responder operations and field staging.</div>
+        <div class="fpc-price">$203.94</div>
+      </div>
+      <div class="fp-card">
+        <div class="fpc-sku">FED-100-SKU-934</div>
+        <div class="fpc-top"><div class="fpc-name">Care Steps Gripper Socks — Box</div><div class="fpc-level">Safety · Slip Prevention</div></div>
+        <div class="fpc-mfr">Care Steps</div>
+        <div class="fpc-desc">Safety-tread socks to prevent slips on wet recovery floors during post-decon exit procedures.</div>
+        <div class="fpc-price">$58.03 <span style="font-size:12px;font-weight:400;">(box)</span></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /fp-catalog -->
+  </div>
+
+</div><!-- /fp-catalog -->
+
+<!-- ══════════════════════════════════════
+     GRAINGER REFERENCE CATALOG
+══════════════════════════════════════ -->
+<section class="gr-divider" id="gr-tier">
+  <div>
+    <div class="gr-div-eyebrow">Grainger Reference Catalog</div>
+    <div class="gr-div-title">Industrial<br><em>Reference.</em></div>
+    <p class="gr-div-sub">A comprehensive reference catalog of industrial PPE and HAZMAT equipment spanning all EPA/OSHA protection levels A through D. Multi-manufacturer coverage including DuPont, Kappler, Ansell, MSA, 3M, Honeywell, and Lakeland.</p>
+  </div>
+  <div class="gr-badges">
+    <div class="gr-badge-row"><div class="gr-badge-icon">🏭</div><div class="gr-badge-text"><strong>All EPA/OSHA Levels A–D</strong><span>Full spectrum from basic work uniforms to fully encapsulated CBRN gear</span></div></div>
+    <div class="gr-badge-row"><div class="gr-badge-icon">🧪</div><div class="gr-badge-text"><strong>Multi-Manufacturer Coverage</strong><span>DuPont, Kappler, Ansell, MSA, 3M, Honeywell, Lakeland and more</span></div></div>
+    <div class="gr-badge-row"><div class="gr-badge-icon">🚨</div><div class="gr-badge-text"><strong>Emergency Response Ready</strong><span>HAZWOPER-compliant gear, decon showers, detection equipment</span></div></div>
+    <div class="gr-badge-row"><div class="gr-badge-icon">📋</div><div class="gr-badge-text"><strong>NFPA 1991/1992/1994 Certified</strong><span>Vapor-protective, liquid splash, and CBRN terrorism response standards</span></div></div>
+  </div>
+</section>
+
+<div class="gr-catalog">
+
+  <!-- G1: Hazmat Protection Levels -->
+  <div class="gr-section" id="g1">
+    <div class="sec-header"><div><div class="sec-eyebrow">Grainger Ref · Section I</div><div class="sec-title">Hazmat Protection Levels A–D</div></div><div class="sec-count">4 Levels</div></div>
+    <p class="gr-intro">EPA/OSHA standard protection levels A through D. Selection based on hazard type, chemical identification, and airborne concentration.</p>
+    <div class="gr-level-grid">
+      <div class="gr-level-card"><span class="gr-level-badge gr-level-a">Level A — Maximum</span><div class="gr-level-title">Fully Encapsulated CBRN Protection</div><div class="gr-level-when">Use When: Unknown chemicals, CWAs, highest skin/respiratory hazard</div><div class="gr-level-desc">Totally-encapsulating chemical-protective suit (TECP) with positive pressure SCBA inside the suit. Inner and outer chemical-resistant gloves, chemical-resistant safety boots, two-way radio communications.</div><div class="gr-level-products"><div class="gr-level-products-title">Key Products</div><ul><li>DuPont Tychem 10000 — Level A encapsulated</li><li>DuPont Tychem RESPONDER CSM — CWA protection</li><li>Kappler Zytron — Level A encapsulated suits</li><li>Ansell Trellchem Super — Gas-tight suits</li><li>MSA AUER — Level A ensemble systems</li></ul></div></div>
+      <div class="gr-level-card"><span class="gr-level-badge gr-level-b">Level B — High Respiratory</span><div class="gr-level-title">High Respiratory + Splash Protection</div><div class="gr-level-when">Use When: Highest respiratory protection needed, initial site characterization</div><div class="gr-level-desc">Positive pressure full-facepiece SCBA outside the suit. Hooded chemical-resistant coveralls, inner and outer chemical-resistant gloves, chemical-resistant steel-toe boots.</div><div class="gr-level-products"><div class="gr-level-products-title">Key Products</div><ul><li>DuPont Tychem 6000 — Chemical splash protection</li><li>DuPont Tychem 6000 FR — Flash fire + chemical</li><li>DuPont Tychem 5000 — Multi-layer barrier</li><li>Lakeland ChemMax — Level B splash suits</li><li>Kappler Frontline — Chemical protective coveralls</li></ul></div></div>
+      <div class="gr-level-card"><span class="gr-level-badge gr-level-c">Level C — Known Airborne</span><div class="gr-level-title">Air-Purifying Respirator Systems</div><div class="gr-level-when">Use When: Airborne substances identified, concentrations known, APR adequate</div><div class="gr-level-desc">Full-face or half-face air-purifying respirator. Hooded chemical-resistant clothing, chemical-resistant gloves, chemical-resistant steel-toe boots.</div><div class="gr-level-products"><div class="gr-level-products-title">Key Products</div><ul><li>DuPont Tychem 2000 — Light liquid splash</li><li>DuPont Tyvek 800J — Jet-liquid protection</li><li>3M Chemical Protective Coveralls</li><li>Honeywell North Chemical Suits</li><li>West Chester Protective Gear</li></ul></div></div>
+      <div class="gr-level-card"><span class="gr-level-badge gr-level-d">Level D — Minimum</span><div class="gr-level-title">Work Uniform — No Respiratory Hazard</div><div class="gr-level-when">Use When: No respiratory hazards, minimal skin exposure potential</div><div class="gr-level-desc">Standard work uniform or coveralls. Safety boots with steel toe and shank. Safety glasses or chemical splash goggles. Hard hat as needed. No chemical protective suit required.</div><div class="gr-level-products"><div class="gr-level-products-title">Typical Components</div><ul><li>Standard coveralls or work uniform</li><li>Steel toe/shank safety boots</li><li>Safety glasses or splash goggles</li><li>Hard hat (site dependent)</li></ul></div></div>
+    </div>
+  </div>
+
+  <!-- G2: Protective Suits -->
+  <div class="gr-section" id="g2">
+    <div class="sec-header"><div><div class="sec-eyebrow">Grainger Ref · Section II</div><div class="sec-title">Chemical Protective Suits by Manufacturer</div></div><div class="sec-count">9 Products</div></div>
+    <p class="gr-intro">DuPont Tychem product line plus Kappler, Ansell, Lakeland, and MSA systems covering all hazmat protection tiers.</p>
+    <div class="gr-product-grid">
+      <div class="gr-card"><div class="gc-cat">DuPont Tychem · Level A</div><div class="gc-name">Tychem 10000 Series</div><div class="gc-mfr">DuPont</div><div class="gc-desc">Maximum protection against 322+ chemicals and toxic gases. Extreme durability with puncture/tear resistance. For highest-threat environments and chemical warfare agents.</div></div>
+      <div class="gr-card"><div class="gc-cat">DuPont Tychem · Level B/C</div><div class="gc-name">Tychem 6000 Series</div><div class="gc-mfr">DuPont</div><div class="gc-desc">Multi-layer barrier against 180+ chemicals including CWAs. Available in standard, FR (fire retardant), and AL (aluminized for heat) configurations.</div></div>
+      <div class="gr-card"><div class="gc-cat">DuPont Tychem · Level B/C</div><div class="gc-name">Tychem 5000 Series (CPF3)</div><div class="gc-mfr">DuPont</div><div class="gc-desc">Strong, durable barrier for broad chemical and biological agents. Used by first responders, HAZMAT teams, and domestic preparedness programs.</div></div>
+      <div class="gr-card"><div class="gc-cat">DuPont Tychem · Level C</div><div class="gc-name">Tychem 4000 Series</div><div class="gc-mfr">DuPont</div><div class="gc-desc">Rugged, durable fabric for general chemical handling and petroleum industry. Available in multiple configurations for varied chemical environments.</div></div>
+      <div class="gr-card"><div class="gc-cat">DuPont Tychem · Level C/D</div><div class="gc-name">Tychem 2000 Series</div><div class="gc-mfr">DuPont</div><div class="gc-desc">Lightweight, cost-effective for light liquid splash and dry particles. Used in food processing, pharmaceutical, and light chemical work.</div></div>
+      <div class="gr-card"><div class="gc-cat">Kappler · Level A</div><div class="gc-name">Zytron Encapsulated Suits</div><div class="gc-mfr">Kappler</div><div class="gc-desc">Level A encapsulated suits for gas-tight protection. Vapor-protective with front and rear entry models. FEMA and military standard configurations.</div></div>
+      <div class="gr-card"><div class="gc-cat">Ansell · Level A Reusable</div><div class="gc-name">Trellchem Super Gas-Tight</div><div class="gc-mfr">Ansell</div><div class="gc-desc">Premium reusable gas-tight suit with extreme abrasion resistance. Suitable for maritime bio-hazard and chemical warfare agent environments.</div></div>
+      <div class="gr-card"><div class="gc-cat">Lakeland · Level B</div><div class="gc-name">ChemMax Splash Suits</div><div class="gc-mfr">Lakeland</div><div class="gc-desc">Level B splash-protective suits for chemical splash and liquid hazard environments. Multi-film barrier construction for industrial waste site remediation.</div></div>
+      <div class="gr-card"><div class="gc-cat">MSA · Level A Systems</div><div class="gc-name">AUER Level A Ensemble</div><div class="gc-mfr">MSA</div><div class="gc-desc">Complete Level A ensemble system with SCBA integration for industrial and emergency response applications at maximum hazard levels.</div></div>
+    </div>
+  </div>
+
+  <!-- G3: Respiratory Protection -->
+  <div class="gr-section" id="g3">
+    <div class="sec-header"><div><div class="sec-eyebrow">Grainger Ref · Section III</div><div class="sec-title">Respiratory Protection Equipment</div></div><div class="sec-count">9 Products</div></div>
+    <p class="gr-intro">SCBA, supplied-air, and air-purifying respiratory systems for all hazard tiers from IDLH environments to nuisance-level contaminants.</p>
+    <div class="gr-product-grid">
+      <div class="gr-card"><div class="gc-cat">SCBA · Level A/B</div><div class="gc-name">MSA AirHawk SCBA</div><div class="gc-mfr">MSA</div><div class="gc-desc">Lightweight, positive pressure SCBA for IDLH and unknown atmospheres. Full Level A/B compliance with multiple cylinder duration options.</div></div>
+      <div class="gr-card"><div class="gc-cat">SCBA · Level A/B</div><div class="gc-name">Scott Air-Pak X3</div><div class="gc-mfr">Scott (3M)</div><div class="gc-desc">Extended duration SCBA for demanding fire and hazmat environments. Advanced electronics for air management and monitoring.</div></div>
+      <div class="gr-card"><div class="gc-cat">SCBA · Level A/B</div><div class="gc-name">Draeger PSS 7000</div><div class="gc-mfr">Draeger</div><div class="gc-desc">Advanced electronics SCBA with integrated monitoring and communications. Used by fire, hazmat, and industrial emergency response teams.</div></div>
+      <div class="gr-card"><div class="gc-cat">SCBA · Level A/B</div><div class="gc-name">Honeywell Titan SCBA</div><div class="gc-mfr">Honeywell</div><div class="gc-desc">Industrial SCBA systems for hazardous atmosphere entry. Positive pressure design with multiple cylinder size options.</div></div>
+      <div class="gr-card"><div class="gc-cat">Supplied Air · Level B/C</div><div class="gc-name">3M Versaflo PAPR</div><div class="gc-mfr">3M</div><div class="gc-desc">Powered air purifying respirator with continuous filtered airflow. Compatible with full range of headtops including hoods and helmets.</div></div>
+      <div class="gr-card"><div class="gc-cat">Supplied Air · Level B/C</div><div class="gc-name">Allegro Supplied Air Suits</div><div class="gc-mfr">Allegro Industries</div><div class="gc-desc">Supplied air suits for continuous-flow airline protection. Used in painting booths, tank entry, and confined space environments.</div></div>
+      <div class="gr-card"><div class="gc-cat">APR · Level C</div><div class="gc-name">3M 6800 Series Full-Face</div><div class="gc-mfr">3M</div><div class="gc-desc">Full-face air-purifying respirator for Level C protection. Compatible with 3M cartridge system for multi-gas and particulate protection.</div></div>
+      <div class="gr-card"><div class="gc-cat">APR · Level C</div><div class="gc-name">Honeywell North 7600 Full-Face</div><div class="gc-mfr">Honeywell</div><div class="gc-desc">Full-face APR with wide-vision lens and silicone face seal. Compatible with North series cartridges for chemical and particulate protection.</div></div>
+      <div class="gr-card"><div class="gc-cat">APR · Level C</div><div class="gc-name">MSA Advantage Half-Face</div><div class="gc-mfr">MSA</div><div class="gc-desc">Lightweight half-face APR for Level C environments. Low-profile cartridge mounting for improved visibility during operations.</div></div>
+    </div>
+  </div>
+
+  <!-- G4: Gloves & Footwear -->
+  <div class="gr-section" id="g4">
+    <div class="sec-header"><div><div class="sec-eyebrow">Grainger Ref · Section IV</div><div class="sec-title">Chemical Protective Gloves & Footwear</div></div><div class="sec-count">9 Products</div></div>
+    <p class="gr-intro">Chemical-resistant hand and foot protection across butyl, nitrile, and neoprene formulations for all hazmat protection levels.</p>
+    <div class="gr-product-grid">
+      <div class="gr-card"><div class="gc-cat">Butyl Rubber Gloves</div><div class="gc-name">Ansell AlphaTec Butyl</div><div class="gc-mfr">Ansell</div><div class="gc-desc">Butyl rubber gloves for ketones, alcohols, and acids. Primary gas-resistant gloves required for Level A suit operations.</div></div>
+      <div class="gr-card"><div class="gc-cat">Butyl Rubber Gloves</div><div class="gc-name">North by Honeywell Butyl</div><div class="gc-mfr">Honeywell / North</div><div class="gc-desc">Gas-tight butyl rubber gloves for the most demanding chemical protection. Required for Level A operations — 14 mil thickness available.</div></div>
+      <div class="gr-card"><div class="gc-cat">Nitrile Gloves</div><div class="gc-name">Ansell TouchNTuff Nitrile</div><div class="gc-mfr">Ansell</div><div class="gc-desc">Pharmaceutical-grade nitrile gloves for clean handling. Excellent resistance against oils, fuels, and many solvents.</div></div>
+      <div class="gr-card"><div class="gc-cat">Nitrile Gloves</div><div class="gc-name">MCR Safety Industrial Nitrile</div><div class="gc-mfr">MCR Safety</div><div class="gc-desc">Heavy-duty nitrile for industrial chemical applications. Extended cuff for wrist and forearm protection in splash environments.</div></div>
+      <div class="gr-card"><div class="gc-cat">Neoprene Gloves</div><div class="gc-name">Ansell NeoPrene Gloves</div><div class="gc-mfr">Ansell</div><div class="gc-desc">Neoprene construction for acids, bases, and alcohols. Multi-chemical protection with good mechanical resistance and dexterity.</div></div>
+      <div class="gr-card"><div class="gc-cat">Neoprene Gloves</div><div class="gc-name">North Silvershield Multi-Chem</div><div class="gc-mfr">Honeywell / North</div><div class="gc-desc">Silver Shield laminate for broad multi-chemical protection. Thin, lightweight design offering superior chemical resistance across a wide range of agents.</div></div>
+      <div class="gr-card"><div class="gc-cat">Chemical Boots</div><div class="gc-name">Tingley Hazmat PVC Boots</div><div class="gc-mfr">Tingley</div><div class="gc-desc">PVC construction chemical-resistant boots with steel toe option. Full chemical overboot system for Level B/C operations in wet environments.</div></div>
+      <div class="gr-card"><div class="gc-cat">Chemical Boots</div><div class="gc-name">Servus by Honeywell Neoprene</div><div class="gc-mfr">Honeywell</div><div class="gc-desc">Neoprene chemical-resistant boots for full foot protection in chemical splash environments. Standard and steel-toe configurations available.</div></div>
+      <div class="gr-card"><div class="gc-cat">Chemical Boots</div><div class="gc-name">Dunlop Purofort Chemical Boot</div><div class="gc-mfr">Dunlop</div><div class="gc-desc">Full chemical protection PU foam boots with thermal insulation. Slip-resistant sole for wet, chemical-contaminated surfaces.</div></div>
+    </div>
+  </div>
+
+  <!-- G5: Decon Systems -->
+  <div class="gr-section" id="g5">
+    <div class="sec-header"><div><div class="sec-eyebrow">Grainger Ref · Section V</div><div class="sec-title">Decontamination Equipment & Systems</div></div><div class="sec-count">8 Products</div></div>
+    <p class="gr-intro">Portable and fixed decontamination showers, collection berms, waste containment, and chemical decon solutions for field and facility operations.</p>
+    <div class="gr-product-grid">
+      <div class="gr-card"><div class="gc-cat">Portable Decon</div><div class="gc-name">DQE Standard Decon Shower</div><div class="gc-mfr">DQE</div><div class="gc-desc">Industry-leading standalone decon shower. Quick setup with privacy enclosure. Meets ANSI/ISEA 113-2013. Collapsible design with vinyl carry bags.</div></div>
+      <div class="gr-card"><div class="gc-cat">Portable Decon</div><div class="gc-name">BOSS Safety DAT 2020S</div><div class="gc-mfr">BOSS Safety</div><div class="gc-desc">First responder inflatable hazmat decon system. 1-minute setup with multiple shower heads and spray guns. Air/water heaters for cold weather ops.</div></div>
+      <div class="gr-card"><div class="gc-cat">Fixed Decon Stations</div><div class="gc-name">Hughes Emergency Shower/Eyewash</div><div class="gc-mfr">Hughes Safety</div><div class="gc-desc">Stainless steel emergency shower and eyewash stations. Freeze-protected models available. ANSI Z358.1 compliant for permanent facility installation.</div></div>
+      <div class="gr-card"><div class="gc-cat">Fixed Decon Stations</div><div class="gc-name">Haws Combination Drench Shower</div><div class="gc-mfr">Haws</div><div class="gc-desc">Combination emergency shower and eyewash for laboratories and chemical facilities. Self-draining models for freeze protection.</div></div>
+      <div class="gr-card"><div class="gc-cat">Containment & Collection</div><div class="gc-name">Basic Concepts Decon Berms</div><div class="gc-mfr">Basic Concepts</div><div class="gc-desc">Multi-zone wash-down berm areas with chemical-resistant PVC fabric. Portable, watertight for field decontamination corridor setup.</div></div>
+      <div class="gr-card"><div class="gc-cat">Containment & Collection</div><div class="gc-name">DQE Flexible Wastewater Tanks</div><div class="gc-mfr">DQE</div><div class="gc-desc">Contaminated water storage tanks in multiple sizes. Chemical-resistant materials for hazmat runoff containment during decon operations.</div></div>
+      <div class="gr-card"><div class="gc-cat">Decon Solutions</div><div class="gc-name">Fuller's Earth Dry Decon Powder</div><div class="gc-mfr">Industrial</div><div class="gc-desc">Dry decontamination powder for chemical agent absorption. Applied to contaminated surfaces and suits prior to wet decontamination stage.</div></div>
+      <div class="gr-card"><div class="gc-cat">Decon Solutions</div><div class="gc-name">M291 Individual Decon Kit</div><div class="gc-mfr">Military Grade</div><div class="gc-desc">Individual decontamination pads for skin and equipment. Military-standard kit for first responders and CBRN teams in forward environments.</div></div>
+    </div>
+  </div>
+
+  <!-- G6: Detection Equipment -->
+  <div class="gr-section" id="g6">
+    <div class="sec-header"><div><div class="sec-eyebrow">Grainger Ref · Section VI</div><div class="sec-title">Chemical Detection & Identification</div></div><div class="sec-count">9 Products</div></div>
+    <p class="gr-intro">Multi-gas detectors, CBRN chemical identification systems, and specialized monitoring instruments for site characterization and threat assessment.</p>
+    <div class="gr-product-grid">
+      <div class="gr-card"><div class="gc-cat">Multi-Gas Detection</div><div class="gc-name">Industrial Scientific MX6 iBrid</div><div class="gc-mfr">Industrial Scientific</div><div class="gc-desc">Wireless 6-gas detector for simultaneous multi-hazard monitoring. LENS Wireless connectivity for team safety management and real-time data logging.</div></div>
+      <div class="gr-card"><div class="gc-cat">Multi-Gas Detection</div><div class="gc-name">Honeywell BW Ultra</div><div class="gc-mfr">Honeywell</div><div class="gc-desc">Compact 4-gas detector with pumped sampling. Wireless connectivity and durable design for industrial confined space and hazmat applications.</div></div>
+      <div class="gr-card"><div class="gc-cat">Multi-Gas Detection</div><div class="gc-name">RAE Systems MultiRAE Pro</div><div class="gc-mfr">RAE Systems</div><div class="gc-desc">Wireless multi-gas and radiation monitor — the federal standard for site characterization. Detects up to 6 gases plus gamma radiation simultaneously.</div></div>
+      <div class="gr-card"><div class="gc-cat">Multi-Gas Detection</div><div class="gc-name">MSA Altair 5X Multigas</div><div class="gc-mfr">MSA</div><div class="gc-desc">Rugged 5-gas detector with pump sampling. XCell sensor technology for faster response times and longer sensor life in demanding field conditions.</div></div>
+      <div class="gr-card"><div class="gc-cat">Chemical Identification</div><div class="gc-name">HazMatID Elite FTIR</div><div class="gc-mfr">Smiths Detection</div><div class="gc-desc">Handheld FTIR chemical identifier for unknown substance identification. Library of 14,000+ compounds including explosives, narcotics, and toxic chemicals.</div></div>
+      <div class="gr-card"><div class="gc-cat">Chemical Identification</div><div class="gc-name">Smiths Detection LCD 3.3</div><div class="gc-mfr">Smiths Detection</div><div class="gc-desc">Handheld detector for nerve, blister, and blood agents. Military-grade CBRN standard used by armed forces and federal hazmat teams worldwide.</div></div>
+      <div class="gr-card"><div class="gc-cat">Chemical Identification</div><div class="gc-name">FLIR Griffin G510</div><div class="gc-mfr">FLIR</div><div class="gc-desc">Field-portable GC/MS chemical identifier for trace detection. Used for TIC/CWA identification in hazmat emergency response operations.</div></div>
+      <div class="gr-card"><div class="gc-cat">Specialized</div><div class="gc-name">PAPR with HEPA Filters</div><div class="gc-mfr">Multiple Brands</div><div class="gc-desc">Powered air purifying respirators with HEPA filtration for biological protection including anthrax, viral agents, and airborne pathogens.</div></div>
+      <div class="gr-card"><div class="gc-cat">Specialized</div><div class="gc-name">Aluminized Proximity Suits</div><div class="gc-mfr">Multiple Brands</div><div class="gc-desc">Aluminized flash fire and proximity suits for extreme radiant heat protection. Petrochemical, smelting, and flash-fire risk environments.</div></div>
+    </div>
+  </div>
+
+  <!-- G7: Standards & Compliance -->
+  <div class="gr-section" id="g7">
+    <div class="sec-header"><div><div class="sec-eyebrow">Grainger Ref · Section VII</div><div class="sec-title">Federal Standards & HAZWOPER Training</div></div><div class="sec-count">8 Frameworks</div></div>
+    <p class="gr-intro">Mandatory federal compliance standards covering OSHA, EPA, NFPA, and ANSI requirements for PPE selection, use, and emergency response programs.</p>
+    <div class="gr-standards-grid">
+      <div class="gr-std-item"><div class="gr-std-name">OSHA 29 CFR 1910.120</div><div class="gr-std-desc">HAZWOPER — Governs training, PPE selection, and decon procedures for all hazmat workers. Requires 40-hour initial training for general site workers.</div></div>
+      <div class="gr-std-item"><div class="gr-std-name">OSHA 29 CFR 1910.132–138</div><div class="gr-std-desc">General PPE requirements covering hazard assessment, selection, training, and maintenance of personal protective equipment.</div></div>
+      <div class="gr-std-item"><div class="gr-std-name">NFPA 1991</div><div class="gr-std-desc">Vapor-Protective Ensembles for Hazardous Materials Emergencies and CBRN Terrorism Incidents. Equivalent to EPA Level A protection.</div></div>
+      <div class="gr-std-item"><div class="gr-std-name">NFPA 1992</div><div class="gr-std-desc">Liquid Splash-Protective Ensembles and Clothing for Hazardous Materials Emergencies. Equivalent to EPA Level B splash protection.</div></div>
+      <div class="gr-std-item"><div class="gr-std-name">NFPA 1994</div><div class="gr-std-desc">Protective Ensembles for First Responders to CBRN Terrorism Incidents. Classes 1–4 covering vapor, liquid, and particulate threats.</div></div>
+      <div class="gr-std-item"><div class="gr-std-name">ANSI/ISEA 113</div><div class="gr-std-desc">Decontamination shower performance requirements. All portable decon systems must meet ANSI/ISEA 113-2013 for emergency use certification.</div></div>
+      <div class="gr-std-item"><div class="gr-std-name">ANSI Z87.1</div><div class="gr-std-desc">Eye and face protection standard. Required for all safety glasses, goggles, and face shields in industrial and chemical environments.</div></div>
+      <div class="gr-std-item"><div class="gr-std-name">HAZWOPER Training Levels</div><div class="gr-std-desc">40-hour initial (general site workers), 24-hour (occasional workers), 8-hour annual refresher, emergency response training for incident commanders.</div></div>
+    </div>
+    <div style="margin-top:2rem;padding:1.5rem;background:var(--white);border:1px solid var(--gr-border);border-left:4px solid var(--gr-accent);">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--gr);letter-spacing:0.05em;margin-bottom:10px;">Emergency Contact Numbers</div>
+      <div style="display:flex;flex-wrap:wrap;gap:2rem;">
+        <div style="font-size:13px;color:var(--gray);"><strong style="color:var(--black);display:block;margin-bottom:2px;">CHEMTREC</strong>1-800-424-9300</div>
+        <div style="font-size:13px;color:var(--gray);"><strong style="color:var(--black);display:block;margin-bottom:2px;">National Response Center</strong>1-800-424-8802</div>
+        <div style="font-size:13px;color:var(--gray);"><strong style="color:var(--black);display:block;margin-bottom:2px;">Poison Control</strong>1-800-222-1222</div>
+        <div style="font-size:13px;color:var(--gray);"><strong style="color:var(--black);display:block;margin-bottom:2px;">ProShield Supply Co.</strong>jeffrey@proshieldsupplyco.com</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /gr-catalog -->
+
+<section class="standards" id="standards">
+  <div><div class="std-label">Compliance</div><div class="std-title">Built to Standard.</div></div>
+  <div class="std-grid">
+    <div class="std-item"><div class="std-name">OSHA 1910.120</div><div class="std-desc">Hazardous waste operations and emergency response. Met across all product lines.</div></div>
+    <div class="std-item"><div class="std-name">NFPA 1991/1994</div><div class="std-desc">Vapor-protective and CBRN ensemble standards for emergency responders.</div></div>
+    <div class="std-item"><div class="std-name">NIOSH / ANSI</div><div class="std-desc">Respiratory and personal protective equipment certified for industrial and federal use.</div></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-label">Why ProShield</div>
+  <div class="why-title">Protection You Can Count On</div>
+  <div class="why-grid">
+    <div class="why-item"><div class="why-num">01</div><div class="why-h">Bulk & Custom Orders</div><p class="why-desc">Whether you need 10 units or 10,000, we handle volume with competitive pricing and dedicated account management.</p></div>
+    <div class="why-item"><div class="why-num">02</div><div class="why-h">Same-Day Dispatch</div><p class="why-desc">Orders placed before 2pm ship the same business day. Emergency site supply? Expedited options are ready.</p></div>
+    <div class="why-item"><div class="why-num">03</div><div class="why-h">Expert Guidance</div><p class="why-desc">Our safety specialists help you select the right equipment for your specific hazard environment — at no extra charge.</p></div>
+    <div class="why-item"><div class="why-num">04</div><div class="why-h">Government Procurement</div><p class="why-desc">FED-100 catalog indexed for official bid submissions. We support FEMA, military, and municipal procurement officers.</p></div>
+    <div class="why-item"><div class="why-num">05</div><div class="why-h">Stock Management</div><p class="why-desc">Let us manage your PPE inventory — we monitor levels, reorder automatically, and deliver before you run out.</p></div>
+    <div class="why-item"><div class="why-num">06</div><div class="why-h">Training Resources</div><p class="why-desc">Free fit-testing guides, compliance docs, and safety datasheets included with every order.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="contact">
+  <div class="cta-text">Ready to protect<br>your workforce?</div>
+  <a href="/cdn-cgi/l/email-protection#f79e999198b7878598849f9e929b93848287879b8ed994989a" class="btn-dark">Get a Free Quote</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="f-logo">PRO<span>SHIELD</span></div>
+    <p class="f-tag">197 products across 5 catalog tiers. Standard PPE to Federal CBRN infrastructure. One trusted supplier.</p>
+  </div>
+  <div>
+    <div class="f-col-title">Standard Catalog</div>
+    <ul class="f-links">
+      <li><a href="#s1">Core PPE & Site Safety</a></li>
+      <li><a href="#s2">Hazmat & Remediation</a></li>
+      <li><a href="#s3">Radiation & Nuclear</a></li>
+      <li><a href="#s4">Biohazard & Mold</a></li>
+      <li><a href="#s5">Cleanroom & Semi</a></li>
+      <li><a href="#s6">Electrical & Fall</a></li>
+      <li><a href="#s7">Heavy Equipment</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="f-col-title">Federal & Master</div>
+    <ul class="f-links">
+      <li><a href="#f1">FED: Level B Liquid Splash</a></li>
+      <li><a href="#f2">FED: Level A Gas-Tight</a></li>
+      <li><a href="#f3">FED: Decon Support</a></li>
+      <li><a href="#m1">Master: Bio/Forensic</a></li>
+      <li><a href="#m2">Master: Level C/B</a></li>
+      <li><a href="#m3">Master: Level A/Elite</a></li>
+      <li><a href="#m4">Master: Infrastructure</a></li>
+      <li><a href="#fp1">FP: Entry &amp; Detection</a></li>
+      <li><a href="#fp2">FP: Decon &amp; Wet</a></li>
+      <li><a href="#fp3">FP: Recovery &amp; Billeting</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="f-col-title">Grainger Reference</div>
+    <ul class="f-links">
+      <li><a href="#g1">Hazmat Levels A–D</a></li>
+      <li><a href="#g2">Protective Suits</a></li>
+      <li><a href="#g3">Respiratory</a></li>
+      <li><a href="#g4">Gloves & Footwear</a></li>
+      <li><a href="#g5">Decon Systems</a></li>
+      <li><a href="#g6">Detection Equipment</a></li>
+      <li><a href="#g7">Standards & Training</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="f-col-title">Contact</div>
+    <ul class="f-links">
+      <li><a href="#"><span class="__cf_email__" data-cfemail="c0a9aea6af80b0b2afb3a8a9a5aca4b3b5b0b0acb9eea3afad">[email&#160;protected]</span></a></li>
+      <li><a href="#">1-800-PRO-SAFE</a></li>
+      <li><a href="#">Find a Distributor</a></li>
+      <li><a href="#">Procurement Request</a></li>
+    </ul>
+  </div>
+  <div class="f-bottom">
+    <span class="f-copy">© 2026 ProShield Supply Co. All rights reserved.</span>
+    <span class="f-copy">Privacy Policy · Terms of Use</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const allSecs = document.querySelectorAll('.cat-section,.fed-section,.master-section,.fp-section,.gr-section');
+const allLinks = document.querySelectorAll('nav.cat-nav a');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      allLinks.f
